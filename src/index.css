@@ -1,0 +1,620 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+:root {
+  --font-heading: "JetBrains Mono", monospace;
+  --font-body: "Inter", sans-serif;
+
+  --color-arctic-powder: #f1f6f4;
+  --color-forsythia: #ffc801;
+  --color-nocturnal-expedition: #114c5a;
+  --color-mystic-mint: #d9e8e2;
+  --color-deep-saffron: #ff9932;
+  --color-oceanic-noir: #172b36;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-oceanic-noir);
+  color: var(--color-arctic-powder);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.metric,
+.mono {
+  font-family: var(--font-heading);
+}
+
+button,
+a,
+input,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+.section-dark {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 200, 1, 0.16), transparent 26%),
+    radial-gradient(circle at 75% 35%, rgba(255, 153, 50, 0.13), transparent 28%),
+    radial-gradient(circle at 50% 90%, rgba(17, 76, 90, 0.75), transparent 38%),
+    linear-gradient(rgba(241, 246, 244, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(241, 246, 244, 0.045) 1px, transparent 1px),
+    var(--color-oceanic-noir);
+  background-size: auto, auto, auto, 25% 160px, 25% 160px, auto;
+}
+
+.section-light {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 200, 1, 0.22), transparent 26%),
+    radial-gradient(circle at 85% 40%, rgba(255, 153, 50, 0.16), transparent 28%),
+    linear-gradient(rgba(23, 43, 54, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 43, 54, 0.08) 1px, transparent 1px),
+    var(--color-arctic-powder);
+  background-size: auto, auto, 25% 160px, 25% 160px, auto;
+  color: var(--color-oceanic-noir);
+}
+
+.container {
+  width: min(1180px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.label {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid currentColor;
+  padding: 0.82rem 1.15rem;
+  font-size: 0.82rem;
+  transition: transform 180ms ease-out, background 180ms ease-out, color 180ms ease-out;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  background: var(--color-forsythia);
+  color: #071012;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 380ms ease-in-out, transform 380ms ease-in-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card {
+  border: 1px solid rgba(241, 246, 244, 0.12);
+  background: rgba(17, 76, 90, 0.28);
+  backdrop-filter: blur(14px);
+}
+
+.light-card {
+  border: 1px solid rgba(23, 43, 54, 0.12);
+  background: rgba(217, 232, 226, 0.62);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-forsythia);
+  outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+  .container {
+    width: min(100% - 20px, 1180px);
+  }
+
+  .section-dark,
+  .section-light {
+    background-size: 50% 120px;
+  }
+}
+
+.hero-grid {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 200, 1, 0.18), transparent 28%),
+    radial-gradient(circle at 80% 18%, rgba(255, 153, 50, 0.15), transparent 24%),
+    radial-gradient(circle at 68% 78%, rgba(217, 232, 226, 0.12), transparent 26%),
+    linear-gradient(rgba(241, 246, 244, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(241, 246, 244, 0.045) 1px, transparent 1px),
+    #172b36;
+  background-size: auto, auto, auto, 80px 80px, 80px 80px, auto;
+}
+
+.hero-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(241, 246, 244, 0.22) 0 1px, transparent 1px),
+    radial-gradient(circle at 70% 60%, rgba(255, 200, 1, 0.18) 0 1px, transparent 1px);
+  background-size: 9px 9px, 13px 13px;
+  mix-blend-mode: overlay;
+}
+
+.hero-wordmark {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0.02em;
+  opacity: 0.7;
+  z-index: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(5rem, 16vw, 15rem);
+  font-weight: 900;
+  letter-spacing: -0.15em;
+  color: rgba(241, 246, 244, 0.035);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  opacity: 0.38;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 200, 1, 0.75) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(217, 232, 226, 0.5) 0 1px, transparent 1.5px);
+  background-size: 120px 120px, 170px 170px;
+  animation: particleDrift 9s linear infinite;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(32px);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.hero-orb-primary {
+  top: 12%;
+  right: 7%;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 200, 1, 0.2);
+  animation: orbFloat 5s ease-in-out infinite alternate;
+}
+
+.hero-orb-secondary {
+  bottom: 12%;
+  left: 8%;
+  width: 240px;
+  height: 240px;
+  background: rgba(255, 153, 50, 0.14);
+  animation: orbFloat 6s ease-in-out infinite alternate-reverse;
+}
+
+.hero-highlight {
+  color: #ffc801;
+  text-shadow: 0 0 34px rgba(255, 200, 1, 0.28);
+}
+
+.hero-enter {
+  animation: fadeUp 480ms ease-out both;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: #ffc801;
+  padding: 1rem 1.75rem;
+  font-weight: 800;
+  color: #172b36;
+  box-shadow: 0 18px 60px rgba(255, 200, 1, 0.24), 0 0 0 1px rgba(255, 200, 1, 0.2);
+  transition: transform 180ms ease-out, background 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+.hero-cta:hover {
+  transform: translateY(-2px);
+  background: #ff9932;
+  box-shadow: 0 24px 80px rgba(255, 153, 50, 0.32), 0 0 0 1px rgba(255, 200, 1, 0.45);
+}
+
+.hero-panel-wrap {
+  transform: rotate(-1deg) scale(0.84);
+  transform-origin: top center;
+  transition: transform 200ms ease-out;
+}
+
+.hero-panel-wrap:hover {
+  transform: rotate(-0.6deg) scale(0.86) translateY(-4px);
+}
+
+.hero-panel {
+  animation: panelIn 500ms ease-out both;
+}
+
+.hero-panel-glow {
+  position: absolute;
+  inset: 8%;
+  background: rgba(255, 200, 1, 0.22);
+  filter: blur(70px);
+  transform: translateY(35px);
+  pointer-events: none;
+}
+
+.hero-floating-metric {
+  position: absolute;
+  right: -18px;
+  top: 58px;
+  z-index: 5;
+  border: 1px solid rgba(255, 200, 1, 0.28);
+  border-radius: 1.25rem;
+  background: rgba(23, 43, 54, 0.82);
+  padding: 1rem;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.28);
+  transform: rotate(3deg);
+  display: none;
+}
+
+.workflow-card {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeUp 420ms ease-out forwards;
+}
+
+.hero-flow-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-flow-svg path {
+  fill: none;
+  stroke: rgba(255, 200, 1, 0.42);
+  stroke-width: 2;
+  stroke-dasharray: 8 10;
+  stroke-linecap: round;
+  animation: dashFlow 1.2s linear infinite;
+}
+
+.pulse-dot {
+  box-shadow: 0 0 0 rgba(255, 200, 1, 0.7);
+  animation: pulseDot 1.5s infinite;
+}
+
+.progress-bar {
+  position: relative;
+  width: 87%;
+  transform-origin: left;
+  overflow: hidden;
+  animation: progressFill 500ms ease-out both;
+}
+
+.progress-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(241, 246, 244, 0.8), transparent);
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.marquee {
+  animation: marquee 18s linear infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes orbFloat {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(18px, -18px, 0) scale(1.05);
+  }
+}
+
+@keyframes pulseDot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 200, 1, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(255, 200, 1, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 200, 1, 0);
+  }
+}
+
+@keyframes progressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes particleDrift {
+  to {
+    background-position: 120px 120px, -170px 170px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-panel-wrap,
+  .hero-panel-wrap:hover,
+  .hero-floating-metric {
+    transform: none;
+  }
+
+  .hero-floating-metric {
+    right: 12px;
+    top: -28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-enter,
+  .hero-panel,
+  .workflow-card,
+  .progress-bar,
+  .marquee,
+  .pulse-dot,
+  .hero-orb,
+  .hero-particles {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+.workflow-section {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 200, 1, 0.12), transparent 24%),
+    radial-gradient(circle at 80% 65%, rgba(255, 153, 50, 0.1), transparent 28%),
+    linear-gradient(rgba(241, 246, 244, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(241, 246, 244, 0.04) 1px, transparent 1px),
+    #172b36;
+  background-size: auto, auto, 84px 84px, 84px 84px, auto;
+  scroll-margin-top: 96px;
+}
+
+.workflow-glow {
+  position: absolute;
+  inset: auto 10% 15% auto;
+  width: 360px;
+  height: 360px;
+  border-radius: 999px;
+  background: rgba(255, 200, 1, 0.12);
+  filter: blur(90px);
+}
+
+.workflow-node {
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  animation: workflowNodeIn 420ms ease-out forwards;
+}
+
+.workflow-node.active-node {
+  border-color: rgba(255, 200, 1, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(255, 200, 1, 0.15),
+    0 22px 80px rgba(255, 200, 1, 0.12);
+}
+
+.workflow-lines path {
+  fill: none;
+  stroke: rgba(255, 200, 1, 0.45);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 9 11;
+  animation: workflowDash 1.2s linear infinite;
+}
+
+.workflow-canvas {
+  margin-top: 0;
+}
+
+.flow-dot {
+  fill: #ffc801;
+  filter: drop-shadow(0 0 10px rgba(255, 200, 1, 0.85));
+  animation: flowDotMove 3.8s ease-in-out infinite;
+}
+
+@keyframes workflowNodeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes workflowDash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes flowDotMove {
+  0% {
+    transform: translate(20px, 55px);
+  }
+  25% {
+    transform: translate(215px, 55px);
+  }
+  50% {
+    transform: translate(410px, 55px);
+  }
+  70% {
+    transform: translate(400px, 235px);
+  }
+  100% {
+    transform: translate(590px, 235px);
+  }
+}
+
+@media (max-width: 767px) {
+  .workflow-canvas {
+    width: 920px;
+  }
+}
+
+.dashboard-section {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255, 200, 1, 0.12), transparent 24%),
+    radial-gradient(circle at 85% 30%, rgba(255, 153, 50, 0.1), transparent 25%),
+    linear-gradient(rgba(241, 246, 244, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(241, 246, 244, 0.04) 1px, transparent 1px),
+    #172b36;
+  background-size: auto, auto, 84px 84px, 84px 84px, auto;
+}
+
+.dashboard-glow {
+  position: absolute;
+  right: 12%;
+  top: 18%;
+  height: 320px;
+  width: 320px;
+  border-radius: 999px;
+  background: rgba(255, 200, 1, 0.12);
+  filter: blur(90px);
+}
+
+.dashboard-card {
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  animation: dashboardIn 420ms ease-out forwards;
+}
+
+.dashboard-card:hover {
+  border-color: rgba(255, 200, 1, 0.42);
+  transform: translateY(-4px);
+  transition: transform 180ms ease-out, border-color 180ms ease-out;
+}
+
+.growth-chart::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(241, 246, 244, 0.16) 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: 0.45;
+}
+
+@keyframes dashboardIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.bento-section {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 200, 1, 0.18), transparent 28%),
+    radial-gradient(circle at 85% 35%, rgba(255, 153, 50, 0.12), transparent 26%),
+    linear-gradient(rgba(23, 43, 54, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 43, 54, 0.08) 1px, transparent 1px),
+    #d9e8e2;
+  background-size: auto, auto, 84px 84px, 84px 84px, auto;
+}
+
+.pricing-section {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 200, 1, 0.18), transparent 28%),
+    radial-gradient(circle at 85% 35%, rgba(255, 153, 50, 0.12), transparent 26%),
+    linear-gradient(rgba(23, 43, 54, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 43, 54, 0.08) 1px, transparent 1px),
+    #f1f6f4;
+  background-size: auto, auto, 84px 84px, 84px 84px, auto;
+}
