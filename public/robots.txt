@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://neuroforgeai-seven.vercel.app/sitemap.xml
